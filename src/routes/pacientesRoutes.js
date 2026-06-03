@@ -37,6 +37,9 @@ const controller = require('../controllers/pacientesController')
  *           type: string
  *         endereco:
  *           type: string
+ *         criadoEm:
+ *           type: string
+ *           format: date-time
  */
 
 /**
@@ -45,6 +48,9 @@ const controller = require('../controllers/pacientesController')
  *   get:
  *     summary: Lista todos os pacientes
  *     tags: [Pacientes]
+ *     responses:
+ *       200:
+ *         description: Lista de pacientes
  */
 router.get('/', controller.listar)
 
@@ -54,6 +60,15 @@ router.get('/', controller.listar)
  *   get:
  *     summary: Busca paciente por ID
  *     tags: [Pacientes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Paciente encontrado
  */
 router.get('/:id', controller.buscarPorId)
 
@@ -81,6 +96,21 @@ router.post('/', controller.criar)
  *   put:
  *     summary: Atualiza paciente
  *     tags: [Pacientes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Paciente'
+ *     responses:
+ *       200:
+ *         description: Paciente atualizado
  */
 router.put('/:id', controller.atualizar)
 
@@ -90,6 +120,15 @@ router.put('/:id', controller.atualizar)
  *   delete:
  *     summary: Deleta paciente
  *     tags: [Pacientes]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       200:
+ *         description: Paciente deletado
  */
 router.delete('/:id', controller.deletar)
 

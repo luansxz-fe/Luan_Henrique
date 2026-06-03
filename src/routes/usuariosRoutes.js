@@ -58,12 +58,9 @@ router.get('/', controller.listar)
  *     parameters:
  *       - in: path
  *         name: id
+ *         required: true
  *         schema:
  *           type: integer
- *         required: true
- *     responses:
- *       200:
- *         description: Usuário encontrado
  */
 router.get('/:id', controller.buscarPorId)
 
@@ -71,7 +68,7 @@ router.get('/:id', controller.buscarPorId)
  * @swagger
  * /usuarios:
  *   post:
- *     summary: Cria um usuário
+ *     summary: Cria usuário
  *     tags: [Usuarios]
  *     requestBody:
  *       required: true
@@ -79,9 +76,6 @@ router.get('/:id', controller.buscarPorId)
  *         application/json:
  *           schema:
  *             $ref: '#/components/schemas/Usuario'
- *     responses:
- *       201:
- *         description: Usuário criado
  */
 router.post('/', controller.criar)
 
@@ -91,6 +85,12 @@ router.post('/', controller.criar)
  *   put:
  *     summary: Atualiza usuário
  *     tags: [Usuarios]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.put('/:id', controller.atualizar)
 
@@ -100,6 +100,12 @@ router.put('/:id', controller.atualizar)
  *   delete:
  *     summary: Deleta usuário
  *     tags: [Usuarios]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.delete('/:id', controller.deletar)
 
