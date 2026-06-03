@@ -41,6 +41,9 @@ const controller = require('../controllers/consultasController')
  *           type: integer
  *         usuarioId:
  *           type: integer
+ *         criadoEm:
+ *           type: string
+ *           format: date-time
  */
 
 /**
@@ -49,6 +52,9 @@ const controller = require('../controllers/consultasController')
  *   get:
  *     summary: Lista todas consultas
  *     tags: [Consultas]
+ *     responses:
+ *       200:
+ *         description: Lista de consultas
  */
 router.get('/', controller.listar)
 
@@ -58,6 +64,12 @@ router.get('/', controller.listar)
  *   get:
  *     summary: Busca consulta por ID
  *     tags: [Consultas]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.get('/:id', controller.buscarPorId)
 
@@ -65,7 +77,7 @@ router.get('/:id', controller.buscarPorId)
  * @swagger
  * /consultas:
  *   post:
- *     summary: Cria consulta
+ *     summary: Cria uma consulta
  *     tags: [Consultas]
  *     requestBody:
  *       required: true
@@ -73,6 +85,9 @@ router.get('/:id', controller.buscarPorId)
  *         application/json:
  *           schema:
  *             $ref: '#/components/schemas/Consulta'
+ *     responses:
+ *       201:
+ *         description: Consulta criada
  */
 router.post('/', controller.criar)
 
@@ -82,6 +97,12 @@ router.post('/', controller.criar)
  *   put:
  *     summary: Atualiza consulta
  *     tags: [Consultas]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.put('/:id', controller.atualizar)
 
@@ -89,8 +110,14 @@ router.put('/:id', controller.atualizar)
  * @swagger
  * /consultas/{id}:
  *   delete:
- *     summary: Deleta consulta
+ *     summary: Remove consulta
  *     tags: [Consultas]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.delete('/:id', controller.deletar)
 

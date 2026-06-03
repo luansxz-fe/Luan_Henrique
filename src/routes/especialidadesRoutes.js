@@ -26,6 +26,9 @@ const controller = require('../controllers/especialidadesController')
  *           type: string
  *         descricao:
  *           type: string
+ *         criadoEm:
+ *           type: string
+ *           format: date-time
  */
 
 /**
@@ -34,6 +37,9 @@ const controller = require('../controllers/especialidadesController')
  *   get:
  *     summary: Lista todas especialidades
  *     tags: [Especialidades]
+ *     responses:
+ *       200:
+ *         description: Lista de especialidades
  */
 router.get('/', controller.listar)
 
@@ -43,6 +49,12 @@ router.get('/', controller.listar)
  *   get:
  *     summary: Busca especialidade por ID
  *     tags: [Especialidades]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.get('/:id', controller.buscarPorId)
 
@@ -67,6 +79,12 @@ router.post('/', controller.criar)
  *   put:
  *     summary: Atualiza especialidade
  *     tags: [Especialidades]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.put('/:id', controller.atualizar)
 
@@ -74,8 +92,14 @@ router.put('/:id', controller.atualizar)
  * @swagger
  * /especialidades/{id}:
  *   delete:
- *     summary: Deleta especialidade
+ *     summary: Remove especialidade
  *     tags: [Especialidades]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  */
 router.delete('/:id', controller.deletar)
 
