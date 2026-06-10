@@ -1,6 +1,8 @@
 const { PrismaClient } = require('@prisma/client')
 const prisma = new PrismaClient()
 
+const formatarData = require('../utils/formatarData')
+
 const listar = async (req, res) => {
   try {
     const especialidades = await prisma.especialidade.findMany({
@@ -8,13 +10,20 @@ const listar = async (req, res) => {
         medicos: true
       }
     })
-    res.json(especialidades)
+
+    const resultado = especialidades.map(especialidade => ({
+      ...especialidade,
+      criadoEm: formatarData(especialidade.criadoEm)
+    }))
+
+    res.json(resultado)
   } catch (error) {
     res.status(500).json({
       erro: error.message
     })
   }
 }
+
 const buscarPorId = async (req, res) => {
   try {
     const especialidade = await prisma.especialidade.findUnique({
@@ -25,38 +34,44 @@ const buscarPorId = async (req, res) => {
         medicos: true
       }
     })
-    res.json(especialidade)
+
+    res.json({
+      ...especialidade,
+      criadoEm: formatarData(especialidade.criadoEm)
+    })
   } catch (error) {
     res.status(500).json({
       erro: error.message
     })
   }
 }
+
 const criar = async (req, res) => {
   try {
-    const {
-      nome,
-      descricao
-    } = req.body
+    const { nome, descricao } = req.body
+
     const especialidade = await prisma.especialidade.create({
       data: {
         nome,
         descricao
       }
     })
-    res.status(201).json(especialidade)
+
+    res.status(201).json({
+      ...especialidade,
+      criadoEm: formatarData(especialidade.criadoEm)
+    })
   } catch (error) {
     res.status(500).json({
       erro: error.message
     })
   }
 }
+
 const atualizar = async (req, res) => {
   try {
-    const {
-      nome,
-      descricao
-    } = req.body
+    const { nome, descricao } = req.body
+
     const especialidade = await prisma.especialidade.update({
       where: {
         id: Number(req.params.id)
@@ -66,13 +81,18 @@ const atualizar = async (req, res) => {
         descricao
       }
     })
-    res.json(especialidade)
+
+    res.json({
+      ...especialidade,
+      criadoEm: formatarData(especialidade.criadoEm)
+    })
   } catch (error) {
     res.status(500).json({
       erro: error.message
     })
   }
 }
+
 const deletar = async (req, res) => {
   try {
     await prisma.especialidade.delete({
@@ -80,6 +100,7 @@ const deletar = async (req, res) => {
         id: Number(req.params.id)
       }
     })
+
     res.json({
       mensagem: 'Especialidade deletada com sucesso'
     })
@@ -89,6 +110,7 @@ const deletar = async (req, res) => {
     })
   }
 }
+
 module.exports = {
   listar,
   buscarPorId,
